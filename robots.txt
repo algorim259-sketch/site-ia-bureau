@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.ia-au-bureau.co.il/sitemap.xml
+Sitemap: https://algorim259-sketch.github.io/site-ia-bureau/sitemap.xml
