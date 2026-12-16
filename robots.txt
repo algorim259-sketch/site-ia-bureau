@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://algorim259-sketch.github.io/site-ia-bureau/sitemap.xml
+Sitemap: https://altit-ia.co.il/sitemap.xml
