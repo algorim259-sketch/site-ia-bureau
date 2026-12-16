@@ -149,3 +149,4 @@ footer a{text-decoration:none}
 .card.job ul{padding:0 22px 22px 40px}
 :lang(he) .card.job ul{padding:0 40px 22px 22px}
 .banner{display:block;width:100%;height:auto;aspect-ratio:21/8;object-fit:cover;border-radius:14px;border:1px solid var(--line);margin-bottom:14px}
+.card.svc p{padding:0 22px 22px}
