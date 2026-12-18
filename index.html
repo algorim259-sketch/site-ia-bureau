@@ -25,10 +25,12 @@
 <meta property="og:image:alt" content="Altit IA : installation et formation à Claude pour les bureaux, de Tel Aviv à Or Akiva">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#070b10">
+<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");if(t=="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&family=Heebo:wght@400;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Altit IA", "alternateName": "אלטיט AI", "url": "https://altit-ia.co.il/", "image": "https://altit-ia.co.il/og-fr.png", "telephone": "+972-50-731-1441", "description": "Installation de Claude, l'assistant IA, et formation de votre équipe sur place. Bureaux de Tel Aviv à Or Akiva.", "priceRange": "À partir de 2 500 ₪", "address": {"@type": "PostalAddress", "addressLocality": "Netanya", "addressCountry": "IL"}, "areaServed": ["Tel Aviv", "Herzliya", "Raanana", "Netanya", "Hadera", "Or Akiva"], "availableLanguage": ["fr", "he", "en"], "serviceType": ["Installation de logiciel d'IA", "formation IA en entreprise"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qu'est-ce que Claude ?", "acceptedAnswer": {"@type": "Answer", "text": "Un assistant d'intelligence artificielle créé par Anthropic : il rédige, résume, traduit et analyse vos documents."}}, {"@type": "Question", "name": "Combien ça coûte ?", "acceptedAnswer": {"@type": "Answer", "text": "À partir de 2 500 ₪ pour un bureau de 4 postes : installation sur place et 2 heures de formation. Chaque personne en plus : 250 ₪."}}, {"@type": "Question", "name": "L'abonnement Claude est-il inclus ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. L'abonnement Claude est payé directement par votre bureau à Anthropic, chaque mois, en plus de notre prestation. Nous vous aidons à choisir la formule adaptée avant de commencer."}}, {"@type": "Question", "name": "Combien de temps ça prend ?", "acceptedAnswer": {"@type": "Answer", "text": "Une demi-journée pour un bureau de 4 postes : installation, puis 2 heures de formation."}}, {"@type": "Question", "name": "Et la confidentialité de nos dossiers ?", "acceptedAnswer": {"@type": "Answer", "text": "Nous recommandons un abonnement professionnel (Claude Team), pour lequel Anthropic n'utilise pas vos conversations pour entraîner ses modèles. Nous configurons les comptes à vos noms professionnels avec double authentification, et formons l'équipe à anonymiser les données sensibles."}}, {"@type": "Question", "name": "Ça marche en hébreu ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Claude lit et écrit l'hébreu, le français et l'anglais."}}]}</script>
 </head>
@@ -36,7 +38,7 @@
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header><div class="wrap">
  <a class="logo" href="#top"><i>A</i>Altit IA</a>
- <a class="lang" href="he/" hreflang="he" lang="he">עברית</a>
+ <button class="theme" type="button" aria-label="Mode clair / sombre" title="Mode clair / sombre"><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a class="lang" href="he/" hreflang="he" lang="he">עברית</a>
  <a class="btn main" href="https://wa.me/972507311441?text=Bonjour%2C%20je%20souhaite%20un%20devis%20pour%20installer%20Claude%20au%20bureau">WhatsApp</a>
 </div></header>
 <main id="top">
@@ -152,6 +154,6 @@ open('https://wa.me/972507311441?text='+encodeURIComponent(['Bonjour, je souhait
 function go(n){i=n;T.forEach((b,j)=>b.setAttribute('aria-selected',j==n));S.forEach((s,j)=>s.classList.toggle('on',j==n))}
 function auto(){clearInterval(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(()=>go((i+1)%S.length),9000)}
 T.forEach((b,j)=>b.addEventListener('click',()=>{go(j);clearInterval(t)}));auto()}</script>
-<script src="tabs.js?v=1"></script>
+<script src="tabs.js?v=2"></script>
 </body>
 </html>

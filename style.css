@@ -175,3 +175,26 @@ footer a{text-decoration:none}
 .ad-note{font-size:13px;color:var(--mute);margin:0}
 @media (max-width:820px){.ad{grid-template-columns:1fr}}
 .mt0{margin-top:0}
+/* Mode clair */
+.theme{flex:none;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;background:none;color:var(--mute);cursor:pointer}
+.theme:hover{color:var(--ink);border-color:var(--mute)}
+.theme svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.theme .sun,[data-theme=light] .theme .moon{display:none}
+[data-theme=light] .theme .sun{display:block}
+[data-theme=light]{color-scheme:light;--bg:#f6f8fb;--bg2:#fff;--line:#dde4ec;--ink:#0d1620;--mute:#4f5f71;--acc:#067a63;--acc2:#2f5fd6}
+[data-theme=light] body::before{background:radial-gradient(60% 50% at 70% 10%,rgba(6,122,99,.10),transparent 70%),linear-gradient(transparent 40%,var(--bg) 85%)}
+[data-theme=light] header{background:rgba(246,248,251,.85)}
+[data-theme=light] .jump{background:rgba(246,248,251,.92)}
+[data-theme=light] .mbar{background:rgba(246,248,251,.96)}
+[data-theme=light] .btn.main,[data-theme=light] .demo-tabs button[aria-selected=true],[data-theme=light] .ad-lang button[aria-pressed=true],[data-theme=light] .ad-badge,[data-theme=light] .inp i,[data-theme=light] .skip{color:#fff}
+[data-theme=light] .logo i{color:#fff}
+[data-theme=light] .term{box-shadow:0 30px 70px -30px rgba(13,22,32,.25)}
+[data-theme=light] .term .bar b{background:#d3dbe4}
+[data-theme=light] .msg.u{background:#eef2f6}
+[data-theme=light] .msg.a{background:rgba(6,122,99,.06);border-color:rgba(6,122,99,.25)}
+[data-theme=light] .msg ul,[data-theme=light] .msg .draft,[data-theme=light] .msg td,[data-theme=light] .langs p{color:#33414f}
+[data-theme=light] .msg .due{color:#b45309}
+[data-theme=light] .jump a[aria-selected=true]{background:rgba(6,122,99,.07)}
+[data-theme=light] .ad{background:#fff}
+[data-theme=light] .card{box-shadow:0 1px 2px rgba(13,22,32,.05)}
+[data-theme=light] .duo figcaption{color:#fff}

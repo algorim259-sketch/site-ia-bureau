@@ -39,3 +39,15 @@
     }));
   });
 })();
+
+// Mode clair / sombre
+(() => {
+  const b = document.querySelector('.theme'), root = document.documentElement, meta = document.querySelector('meta[name=theme-color]');
+  const sync = () => { const l = root.dataset.theme === 'light'; b && b.setAttribute('aria-pressed', l); meta && meta.setAttribute('content', l ? '#f6f8fb' : '#070b10'); };
+  sync();
+  b && b.addEventListener('click', () => {
+    if (root.dataset.theme === 'light') delete root.dataset.theme; else root.dataset.theme = 'light';
+    try { localStorage.setItem('theme', root.dataset.theme || 'dark'); } catch (e) {}
+    sync();
+  });
+})();
