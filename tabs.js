@@ -43,11 +43,19 @@
 // Mode clair / sombre
 (() => {
   const b = document.querySelector('.theme'), root = document.documentElement, meta = document.querySelector('meta[name=theme-color]');
-  const sync = () => { const l = root.dataset.theme === 'light'; b && b.setAttribute('aria-pressed', l); meta && meta.setAttribute('content', l ? '#f6f8fb' : '#070b10'); };
+  const sync = () => { const l = root.dataset.theme === 'light'; b && b.setAttribute('aria-pressed', l); meta && meta.setAttribute('content', l ? '#f6f8fb' : '#0a0f1e'); };
   sync();
   b && b.addEventListener('click', () => {
     if (root.dataset.theme === 'light') delete root.dataset.theme; else root.dataset.theme = 'light';
     try { localStorage.setItem('theme', root.dataset.theme || 'dark'); } catch (e) {}
     sync();
   });
+})();
+
+// Bulle de contact : se ferme et reste fermée pendant la visite
+(() => {
+  const f = document.getElementById('fab'), x = f && f.querySelector('.fab-x');
+  if (!f) return;
+  try { if (sessionStorage.getItem('fab') === '0') f.classList.add('closed'); } catch (e) {}
+  x && x.addEventListener('click', () => { f.classList.add('closed'); try { sessionStorage.setItem('fab', '0'); } catch (e) {} });
 })();
