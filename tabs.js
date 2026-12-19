@@ -52,10 +52,17 @@
   });
 })();
 
-// Bulle de contact : se ferme et reste fermée pendant la visite
+// Bulle de contact : le rond « A » ouvre ou ferme le message, la croix le ferme pour la visite
 (() => {
-  const f = document.getElementById('fab'), x = f && f.querySelector('.fab-x');
+  const f = document.getElementById('fab');
   if (!f) return;
-  try { if (sessionStorage.getItem('fab') === '0') f.classList.add('closed'); } catch (e) {}
-  x && x.addEventListener('click', () => { f.classList.add('closed'); try { sessionStorage.setItem('fab', '0'); } catch (e) {} });
+  const x = f.querySelector('.fab-x'), av = f.querySelector('.fab-av');
+  const set = open => {
+    f.classList.toggle('closed', !open);
+    av && av.setAttribute('aria-expanded', open);
+    try { sessionStorage.setItem('fab', open ? '1' : '0'); } catch (e) {}
+  };
+  try { if (sessionStorage.getItem('fab') === '0') set(false); } catch (e) {}
+  x && x.addEventListener('click', () => set(false));
+  av && av.addEventListener('click', () => set(f.classList.contains('closed')));
 })();

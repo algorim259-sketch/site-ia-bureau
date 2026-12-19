@@ -234,3 +234,7 @@ footer{padding:40px 0 32px}
 .fab.closed .fab-msg{display:none}
 @media(max-width:560px){.fab{bottom:14px;inset-inline-end:14px}.fab-msg{max-width:190px;font-size:13px}.mbar{display:none}body{padding-bottom:0}}
 @media(max-width:560px){.fab-av,.fab-b{width:46px;height:46px}.fab.closed .fab-av{display:none}.fab{gap:8px}}
+button.fab-av{padding:0;cursor:pointer;transition:transform .15s}
+button.fab-av:hover{transform:scale(1.06)}
+button.fab-av:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:560px){.fab.closed .fab-av{display:grid}}
