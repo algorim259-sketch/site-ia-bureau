@@ -109,7 +109,7 @@ label{font-size:14px;font-weight:500;display:grid;gap:4px}
 <div id="login"><form id="lForm">
   <span class="tab" style="justify-self:start">CRM</span>
   <h1 style="font-size:34px">Connexion</h1>
-  <label>E-mail<input id="lMail" type="email" autocomplete="username" required></label>
+  <label>Identifiant<input id="lMail" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="ex. : kuba"></label>
   <label>Mot de passe<input id="lPass" type="password" autocomplete="current-password" required></label>
   <button class="pri" type="submit" id="lBtn">Se connecter</button>
   <p class="err" id="lErr" role="alert"></p>
@@ -416,7 +416,7 @@ async function start(session){
   if(started)return;started=true;
   $("login").style.display="none";
   const em=session.user.email||"";who=(session.user.user_metadata?.nom)||em.split("@")[0];
-  $("whoName").textContent="Connecté : "+em;
+  $("whoName").textContent="Connecté : "+em.replace("@altit-ia.co.il","");
   const timer=setTimeout(()=>setStatus("Le chargement prend du temps… vérifiez votre connexion."),10000);
   const{data:ok,error:e1}=await SB.rpc("est_membre");
   if(e1||!ok){clearTimeout(timer);setStatus(e1?"Erreur : "+e1.message:"Ce compte n'a pas encore accès au CRM. Demandez à Allan de l'ajouter.");return}
@@ -432,9 +432,9 @@ async function start(session){
 function showLogin(){$("login").style.display="flex";setTimeout(()=>$("lMail").focus(),50)}
 $("lForm").addEventListener("submit",async e=>{
   e.preventDefault();$("lErr").textContent="";$("lBtn").disabled=true;
-  const{data,error}=await SB.auth.signInWithPassword({email:$("lMail").value.trim(),password:$("lPass").value});
+  const{data,error}=await SB.auth.signInWithPassword({email:(v=>v.includes("@")?v:v+"@altit-ia.co.il")($("lMail").value.trim().toLowerCase()),password:$("lPass").value});
   $("lBtn").disabled=false;
-  if(error){$("lErr").textContent=/invalid/i.test(error.message)?"E-mail ou mot de passe incorrect.":"Connexion impossible : "+error.message;return}
+  if(error){$("lErr").textContent=/invalid/i.test(error.message)?"Identifiant ou mot de passe incorrect.":"Connexion impossible : "+error.message;return}
   start(data.session);
 });
 $("logout").addEventListener("click",async()=>{await SB.auth.signOut();location.reload()});
