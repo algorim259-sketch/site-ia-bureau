@@ -186,7 +186,7 @@
  <div class="contact"><div><h2>Parlons de votre bureau</h2><p>Dites-moi combien de postes vous avez et ce qui vous prend du temps. Je vous réponds moi-même avec une proposition claire.</p></div><div class="list"><a class="btn main" href="https://wa.me/972507311441?text=Bonjour%2C%20je%20souhaite%20un%20devis%20pour%20installer%20Claude%20au%20bureau" target="_blank" rel="noopener">WhatsApp · <span dir="ltr">050-731-1441</span></a><a class="btn" href="tel:+972507311441">Appeler · <span dir="ltr">050-731-1441</span></a></div></div>
  <form class="quick" id="rappel" novalidate>
   <h3>Je préfère être rappelé</h3>
-  <p class="full hint">Laissez votre numéro, je vous rappelle moi-même.</p>
+  <p class="full hint">Laissez votre numéro, je vous rappelle moi-même sous 24 h.</p>
   <input type="hidden" name="access_key" value="24d60f73-f781-4e76-9b10-8965503a7743">
   <input type="hidden" name="subject" value="Demande de rappel – Altit IA">
   <input type="hidden" name="from_name" value="Site Altit IA">
@@ -210,7 +210,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();
  if(!f.Prenom.value.trim()||!f.Telephone.value.trim()){m.textContent='Indiquez votre prénom et votre téléphone.';m.className='full form-msg err';return}
  b.disabled=true;m.className='full form-msg';m.textContent='Envoi en cours…';
  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',body:new FormData(f)});const j=await r.json();
-  if(!j.success)throw 0;f.reset();m.className='full form-msg ok';m.textContent='Merci, c\'est envoyé. Je vous rappelle dans les meilleurs délais.'}
+  if(!j.success)throw 0;f.reset();m.className='full form-msg ok';m.textContent='Merci, c\'est envoyé. Je vous rappelle sous 24 h.'}
  catch(_){m.className='full form-msg err';m.textContent='L\'envoi n\'a pas marché. Appelez-moi au 050-731-1441 ou écrivez-moi sur WhatsApp.'}
  b.disabled=false})}</script>
 <script>{const T=[...document.querySelectorAll('.demo-tabs button')],S=[...document.querySelectorAll('.scene')];
