@@ -370,3 +370,12 @@ body::before{content:none}
 .note .pay span{flex:1 1 auto;min-width:0}
 .note .pay b{flex:none;color:var(--ink);white-space:nowrap;text-align:end}
 .note .pay-ex{font-size:14px;color:var(--mute);margin:10px 0 0}
+
+.quick .hint{margin:-4px 0 4px;color:var(--mute);font-size:15px}
+.quick .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.quick{position:relative}
+@media(min-width:700px){.quick{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.form-msg{margin:0;font-size:15px;min-height:1px}
+.form-msg.ok{color:#178a46;font-weight:600}
+.form-msg.err{color:#c0392b;font-weight:600}
+.quick button[disabled]{opacity:.6;cursor:wait}
