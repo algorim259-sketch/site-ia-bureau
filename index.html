@@ -148,7 +148,7 @@
 
 <section id="methode">
  <h2>Comment ça se passe</h2>
- <div class="steps"><div class="card"><b>01</b><h3>Premier échange</h3><p>Par téléphone ou WhatsApp, pour comprendre vos besoins et les tâches qui vous prennent du temps.</p></div><div class="card"><b>02</b><h3>Devis</h3><p>Selon le nombre de postes, avec le coût de l&#x27;abonnement Claude indiqué à part.</p></div><div class="card"><b>03</b><h3>Installation</h3><p>Sur place, dans votre bureau : tout est configuré et testé.</p></div><div class="card"><b>04</b><h3>Formation</h3><p>1 heure de prise en main avec Essentiel. Avec Bureau, 2 heures d&#x27;atelier, puis 1 mois de suivi sur WhatsApp.</p></div></div>
+ <div class="steps"><div class="card"><b>01</b><h3>Premier échange</h3><p>Par téléphone ou WhatsApp, pour comprendre vos besoins et les tâches qui vous prennent du temps.</p></div><div class="card"><b>02</b><h3>Devis</h3><p>Selon le nombre de postes, avec le coût de l&#x27;abonnement Claude indiqué à part.</p></div><div class="card"><b>03</b><h3>Installation</h3><p>Sur place, dans votre bureau : tout est configuré et testé.</p></div><div class="card"><b>04</b><h3>Formation</h3><p><strong>Essentiel :</strong> 1 h de prise en main.<br><strong>Bureau :</strong> 2 h d&#x27;atelier, puis 1 mois de suivi sur WhatsApp.</p></div></div>
 </section>
 
 <section id="donnees">
@@ -188,7 +188,7 @@
   <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
   <label>Prénom<input name="Prenom" autocomplete="given-name" required></label>
   <label>Téléphone<input name="Telephone" type="tel" autocomplete="tel" inputmode="tel" required dir="ltr"></label>
-  <label>Métier<select name="Metier"><option>Cabinet comptable</option><option>Agence immobilière</option><option>Cabinet d&#x27;avocats</option><option>Cabinet médical</option><option>Assurances</option><option>Commerce</option><option>Autre</option></select></label>
+  <label>Métier<select name="Metier" onchange="var a=this.form.querySelector('.m-autre');a.style.display=this.selectedIndex===this.options.length-1?'':'none';if(a.style.display==='')a.querySelector('input').focus()"><option>Cabinet comptable</option><option>Agence immobilière</option><option>Cabinet d&#x27;avocats</option><option>Cabinet médical</option><option>Assurances</option><option>Commerce</option><option>Autre</option></select></label><label class="m-autre" style="display:none">Votre métier<input name="Metier_autre" placeholder="Ex. : architecte, école, garage…" autocomplete="organization-title"></label>
   <label>Nombre de postes<input name="Postes" type="number" min="1" max="50" value="4" inputmode="numeric"></label>
   <button class="btn main full" type="submit">Être rappelé</button>
   <p class="full form-msg" role="status" aria-live="polite"></p>

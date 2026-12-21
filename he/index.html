@@ -148,7 +148,7 @@
 
 <section id="methode">
  <h2>איך זה עובד</h2>
- <div class="steps"><div class="card"><b>01</b><h3>שיחה ראשונה</h3><p>בטלפון או בוואטסאפ, כדי להבין מה אתם צריכים ואילו משימות לוקחות לכם זמן.</p></div><div class="card"><b>02</b><h3>הצעת מחיר</h3><p>לפי מספר העמדות, עם עלות המנוי ל-Claude בנפרד.</p></div><div class="card"><b>03</b><h3>התקנה</h3><p>במשרד שלכם: הכול מוגדר ונבדק.</p></div><div class="card"><b>04</b><h3>הדרכה</h3><p>שעת היכרות במסלול הבסיסי. במסלול משרד: 2 שעות סדנה, ואחריהן חודש ליווי בוואטסאפ.</p></div></div>
+ <div class="steps"><div class="card"><b>01</b><h3>שיחה ראשונה</h3><p>בטלפון או בוואטסאפ, כדי להבין מה אתם צריכים ואילו משימות לוקחות לכם זמן.</p></div><div class="card"><b>02</b><h3>הצעת מחיר</h3><p>לפי מספר העמדות, עם עלות המנוי ל-Claude בנפרד.</p></div><div class="card"><b>03</b><h3>התקנה</h3><p>במשרד שלכם: הכול מוגדר ונבדק.</p></div><div class="card"><b>04</b><h3>הדרכה</h3><p><strong>בסיסי:</strong> שעת היכרות.<br><strong>משרד:</strong> 2 שעות סדנה, ואחריהן חודש ליווי בוואטסאפ.</p></div></div>
 </section>
 
 <section id="donnees">
@@ -189,7 +189,7 @@
   <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
   <label>שם פרטי<input name="Prenom" autocomplete="given-name" required></label>
   <label>טלפון<input name="Telephone" type="tel" autocomplete="tel" inputmode="tel" required dir="ltr"></label>
-  <label>תחום<select name="Metier"><option>משרד רואי חשבון</option><option>סוכנות נדל״ן</option><option>משרד עורכי דין</option><option>מרפאה</option><option>ביטוח</option><option>מסחר</option><option>אחר</option></select></label>
+  <label>תחום<select name="Metier" onchange="var a=this.form.querySelector('.m-autre');a.style.display=this.selectedIndex===this.options.length-1?'':'none';if(a.style.display==='')a.querySelector('input').focus()"><option>משרד רואי חשבון</option><option>סוכנות נדל״ן</option><option>משרד עורכי דין</option><option>מרפאה</option><option>ביטוח</option><option>מסחר</option><option>אחר</option></select></label><label class="m-autre" style="display:none">מה התחום שלכם?<input name="Metier_autre" placeholder="למשל: אדריכלות, בית ספר, מוסך…" autocomplete="organization-title"></label>
   <label>מספר עמדות<input name="Postes" type="number" min="1" max="50" value="4" inputmode="numeric"></label>
   <button class="btn main full" type="submit">בקשת שיחה חוזרת</button>
   <p class="full form-msg" role="status" aria-live="polite"></p>
