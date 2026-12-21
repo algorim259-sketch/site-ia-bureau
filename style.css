@@ -330,3 +330,11 @@ body::before{content:none}
 @media(max-width:700px){.me{grid-template-columns:1fr}.me img{max-width:260px}}
 .grid.jobs{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:1000px){.grid.jobs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.grid.jobs{grid-template-columns:minmax(0,1fr)}}
 .logo img{width:32px;height:32px;flex:none;display:block}
+
+.plan .pay-h{font-size:15px;margin:22px 0 8px}
+.plan .pay{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.plan .pay li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 0;margin:0;border-bottom:1px solid var(--line);color:var(--mute);font-size:15px}
+.plan .pay b{color:var(--ink);white-space:nowrap;text-align:end}
+.plan .pay-ex{font-size:14px;color:var(--mute);margin:10px 0 0}
+.plan .pay span{flex:1 1 auto;min-width:0}
+.plan .pay b{flex:none}
