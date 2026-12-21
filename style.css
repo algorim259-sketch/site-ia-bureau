@@ -338,3 +338,4 @@ body::before{content:none}
 .plan .pay-ex{font-size:14px;color:var(--mute);margin:10px 0 0}
 .plan .pay span{flex:1 1 auto;min-width:0}
 .plan .pay b{flex:none}
+#donnees .card p+p{margin-top:12px}
