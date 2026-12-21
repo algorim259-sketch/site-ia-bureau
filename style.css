@@ -385,3 +385,7 @@ body::before{content:none}
 [lang=he] .demo-h h3{font-family:"Heebo",sans-serif}
 .demo-h p{margin:0;color:var(--mute);font-size:16px}
 .term .bar.plain span{font-size:14px;font-weight:700;color:var(--acc)}
+
+.card.plan{display:flex;flex-direction:column}
+.card.plan ul{flex:1 1 auto}
+.card.plan .plan-cta{margin-top:18px;text-align:center}
