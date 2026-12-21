@@ -372,10 +372,16 @@ body::before{content:none}
 .note .pay-ex{font-size:14px;color:var(--mute);margin:10px 0 0}
 
 .quick .hint{margin:-4px 0 4px;color:var(--mute);font-size:15px}
-.quick .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.quick .hp{position:absolute;top:0;left:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none;clip-path:inset(50%)}
 .quick{position:relative}
 @media(min-width:700px){.quick{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .form-msg{margin:0;font-size:15px;min-height:1px}
 .form-msg.ok{color:#178a46;font-weight:600}
 .form-msg.err{color:#c0392b;font-weight:600}
 .quick button[disabled]{opacity:.6;cursor:wait}
+
+.demo-h{margin:44px 0 14px}
+.demo-h h3{font-family:"Familjen Grotesk","Heebo",sans-serif;font-size:clamp(24px,3.2vw,32px);line-height:1.2;margin:0 0 6px}
+[lang=he] .demo-h h3{font-family:"Heebo",sans-serif}
+.demo-h p{margin:0;color:var(--mute);font-size:16px}
+.term .bar.plain span{font-size:14px;font-weight:700;color:var(--acc)}
