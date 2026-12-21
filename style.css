@@ -328,3 +328,4 @@ body::before{content:none}
 .me-txt p{font-size:17px;line-height:1.65;margin:0 0 14px;max-width:62ch}
 .me-txt .me-sig{font-size:14px;color:var(--mute);margin:0}
 @media(max-width:700px){.me{grid-template-columns:1fr}.me img{max-width:260px}}
+.grid.jobs{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:1000px){.grid.jobs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.grid.jobs{grid-template-columns:minmax(0,1fr)}}
