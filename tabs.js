@@ -1,34 +1,27 @@
-// Onglets : une seule section visible à la fois, sans faire défiler la page.
+// Barre « Sur cette page » : toutes les sections se suivent ; le lien de la section lue est souligné.
 (() => {
-  const nav = document.querySelector('.jump'), box = document.getElementById('contenu');
-  if (!nav || !box) return;
-  const L = [...nav.querySelectorAll('a')], ids = L.map(a => a.hash.slice(1));
-  document.body.classList.add('tabbed');
-  nav.setAttribute('role', 'tablist');
-  L.forEach(a => { a.setAttribute('role', 'tab'); a.setAttribute('aria-controls', a.hash.slice(1)); });
-  ids.forEach(i => document.getElementById(i).setAttribute('role', 'tabpanel'));
-
-  // mode : 0 = ne pas bouger, 1 = remonter en haut des onglets si on est plus bas, 2 = aller aux onglets
-  function show(id, mode) {
-    if (!ids.includes(id)) return false;
-    L.forEach(a => a.setAttribute('aria-selected', a.hash === '#' + id));
-    ids.forEach(i => document.getElementById(i).classList.toggle('on', i === id));
-    const tab = L.find(a => a.hash === '#' + id), r = nav.getBoundingClientRect(), t = tab.getBoundingClientRect();
-    if (t.left < r.left || t.right > r.right) nav.scrollBy({ left: t.left - r.left - (r.width - t.width) / 2 });
-    const head = document.querySelector('header').offsetHeight, y = box.getBoundingClientRect().top + scrollY - head;
-    if (mode === 2 || (mode === 1 && scrollY > y)) scrollTo({ top: y, behavior: mode === 2 && document.readyState === 'complete' ? 'smooth' : 'auto' });
-    return true;
-  }
-
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[href^="#"]');
+  const nav = document.querySelector('.jump');
+  if (!nav) return;
+  const L = [...nav.querySelectorAll('a')], S = L.map(a => document.getElementById(a.hash.slice(1))).filter(Boolean);
+  let cur = null;
+  function mark() {
+    const line = nav.getBoundingClientRect().bottom + 24;
+    let i = -1;
+    S.forEach((s, k) => { if (s.getBoundingClientRect().top <= line) i = k; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) i = S.length - 1;
+    const a = L[i] || null;
+    if (a === cur) return;
+    cur && cur.removeAttribute('aria-current');
+    cur = a;
     if (!a) return;
-    const id = a.hash.slice(1);
-    if (show(id, L.includes(a) ? 1 : 2)) { e.preventDefault(); history.replaceState(null, '', '#' + id); }
-  });
-  addEventListener('hashchange', () => show(location.hash.slice(1), 2));
-  const h = location.hash.slice(1);
-  show(ids.includes(h) ? h : ids[0], ids.includes(h) ? 2 : 0);
+    a.setAttribute('aria-current', 'true');
+    const r = nav.getBoundingClientRect(), t = a.getBoundingClientRect();
+    if (t.left < r.left || t.right > r.right) nav.scrollBy({ left: t.left - r.left - (r.width - t.width) / 2 });
+  }
+  let q = false;
+  addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(() => { q = false; mark(); }); } }, { passive: true });
+  addEventListener('resize', mark);
+  mark();
 
   // Annonce de démonstration : changer de langue
   document.querySelectorAll('.ad-lang').forEach(g => {
@@ -52,7 +45,8 @@
   });
 })();
 
-// Bulle de contact : le rond « A » ouvre ou ferme le message, la croix le ferme pour la visite
+// Bulle de contact : le message n'apparaît qu'une fois le haut de page passé.
+// Le rond « A » l'ouvre ou le ferme ; la croix le ferme, et le choix est retenu pour les visites suivantes.
 (() => {
   const f = document.getElementById('fab');
   if (!f) return;
@@ -60,9 +54,18 @@
   const set = open => {
     f.classList.toggle('closed', !open);
     av && av.setAttribute('aria-expanded', open);
-    try { sessionStorage.setItem('fab', open ? '1' : '0'); } catch (e) {}
+    try { localStorage.setItem('fab', open ? '1' : '0'); } catch (e) {}
   };
-  try { if (sessionStorage.getItem('fab') === '0') set(false); } catch (e) {}
+  try { if (localStorage.getItem('fab') === '0') { f.classList.add('closed'); av && av.setAttribute('aria-expanded', false); } } catch (e) {}
   x && x.addEventListener('click', () => set(false));
   av && av.addEventListener('click', () => set(f.classList.contains('closed')));
+
+  const hero = document.querySelector('#top > div') || document.querySelector('#top');
+  f.classList.add('wait');
+  const check = () => {
+    if (hero.getBoundingClientRect().bottom > innerHeight * .5) return;
+    f.classList.remove('wait');
+    removeEventListener('scroll', check);
+  };
+  if (hero) { addEventListener('scroll', check, { passive: true }); check(); } else f.classList.remove('wait');
 })();
