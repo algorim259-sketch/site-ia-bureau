@@ -69,3 +69,11 @@
   };
   if (hero) { addEventListener('scroll', check, { passive: true }); check(); } else f.classList.remove('wait');
 })();
+
+// Menu de langue : se ferme au clic ailleurs ou avec Échap.
+(() => {
+  const d = document.querySelector('.lng');
+  if (!d) return;
+  document.addEventListener('click', e => { if (d.open && !d.contains(e.target)) d.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && d.open) { d.open = false; d.querySelector('summary').focus(); } });
+})();
