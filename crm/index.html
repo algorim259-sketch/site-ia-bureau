@@ -223,8 +223,10 @@ let sec="nouveau";try{sec=localStorage.getItem("crmSection")||"nouveau"}catch{}
 
 $("fEtape").innerHTML=ST.map(([k,l])=>`<option value="${k}">${l}</option>`).join("");
 
-const REGIONS=["Hadera, Haïfa et le Nord","Netanya et le Sharon","Tel Aviv et Goush Dan","Ashdod et Ashkelon","Jérusalem"];
-const fam=c=>{const s=(c.secteur||"").toLowerCase();return !s?"":/avoca/.test(s)?"Avocats":/compta|fiscal/.test(s)?"Comptables":/dentaire/.test(s)?"Dentistes":/assuranc/.test(s)?"Assurances":/kin|ostéo|ortho/.test(s)?"Kinés, ostéo, orthophonie":/psych/.test(s)?"Psychologie":/immobili/.test(s)?"Immobilier":/voyage/.test(s)?"Agences de voyage":/web|communication/.test(s)?"Web et communication":/médical/.test(s)?"Centre médical":"Autres"};
+const REGIONS=["Hadera, Or Akiva, Haïfa et le Nord","Netanya et le Sharon","Tel Aviv et le Centre","Jérusalem, Modiin et environs","Ashdod, Ashkelon et le Sud","Tout Israël ou ville non précisée"];
+// Familles de secteurs : la première règle qui correspond gagne.
+const FAMS=[[/avoca|notair/,"Avocats"],[/compta|fiscal/,"Comptables"],[/dentaire|orthodont/,"Dentistes"],[/assuranc|crédit|financ|patrimoine|argent/,"Assurances et finance"],[/immobili/,"Immobilier"],[/psych|coach/,"Psychologues et coachs"],[/kiné|ostéo|orthoph|médical|santé|optique|audition/,"Santé"],[/coiff|beauté/,"Coiffure et beauté"],[/voyage|touris|événement/,"Tourisme et événements"],[/web|communication|informatique|graphis|marketing|photo|télécom/,"Web et communication"],[/architect|éclairage/,"Architecture et décoration"],[/rénov|bâtiment|domicile|sécurité|menuis/,"Rénovation et services à domicile"],[/traiteur|restaur|épicerie/,"Restauration et traiteurs"],[/automobile|transport|déménag|voiture/,"Auto, transport, déménagement"],[/éducation|formation/,"Éducation et formation"],[/traduc|secrétariat|appels/,"Traduction et secrétariat"],[/commerce|couture|bijou|fleur|librairie|imprim|sport/,"Commerces et artisans"]];
+const fam=c=>{const s=(c.secteur||"").toLowerCase();return s?(FAMS.find(([r])=>r.test(s))||[0,"Autres"])[1]:""};
 let lastOpts="";
 function fillFilters(){
   const cnt=(k,v)=>clients.filter(c=>(k==="r"?c.region:fam(c))===v).length;
@@ -402,7 +404,7 @@ function makeDb(){
       set:async o=>{const{error}=await SB.from("clients").upsert({id,data:o});if(error)throw error;rows.set(id,{id,data:o})},
       delete:async()=>{const{error}=await SB.from("clients").delete().eq("id",id);if(error)throw error;rows.delete(id)}}},
     collection:()=>({onSnapshot:(cb,err)=>{
-      const load=async()=>{const{data,error}=await SB.from("clients").select("id,data").order("id");if(error)return err(error);rows.clear();data.forEach(r=>rows.set(r.id,r));cb(snapOf())};
+      const load=async()=>{const data=[];for(;;){const{data:d,error}=await SB.from("clients").select("id,data").order("id").range(data.length,data.length+499);if(error)return err(error);data.push(...d);if(d.length<500)break}rows.clear();data.forEach(r=>rows.set(r.id,r));cb(snapOf())};
       SB.channel("clients").on("postgres_changes",{event:"*",schema:"public",table:"clients"},p=>{
         if(p.eventType==="DELETE")rows.delete(p.old.id);else rows.set(p.new.id,{id:p.new.id,data:p.new.data});cb(snapOf())
       }).subscribe(s=>{if(s==="SUBSCRIBED")load()});
