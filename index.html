@@ -198,12 +198,13 @@ f.addEventListener('submit',async e=>{e.preventDefault();
  if(!f.Prenom.value.trim()||!f.Telephone.value.trim()){m.textContent='Indiquez votre prénom et votre téléphone.';m.className='full form-msg err';return}
  b.disabled=true;m.className='full form-msg';m.textContent='Envoi en cours…';
  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',body:new FormData(f)});const j=await r.json();
-  if(!j.success)throw 0;f.reset();m.className='full form-msg ok';m.textContent='Merci, c\'est envoyé. Je vous rappelle sous 24 h.'}
+  if(!j.success)throw 0;f.reset();document.dispatchEvent(new Event('rappel-envoye'));m.className='full form-msg ok';m.textContent='Merci, c\'est envoyé. Je vous rappelle sous 24 h.'}
  catch(_){m.className='full form-msg err';m.textContent='L\'envoi n\'a pas marché. Appelez-moi au 050-731-1441 ou écrivez-moi sur WhatsApp.'}
  b.disabled=false})}</script>
 <script>{const T=[...document.querySelectorAll('.demo-tabs button')],S=[...document.querySelectorAll('.scene')];
 function go(n){T.forEach((b,j)=>b.setAttribute('aria-selected',j==n));S.forEach((s,j)=>s.classList.toggle('on',j==n))}
 T.forEach((b,j)=>b.addEventListener('click',()=>go(j)))}</script>
 <script src="tabs.js?v=7"></script>
+<script src="stats.js?v=1"></script>
 </body>
 </html>
