@@ -1,19 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url>
-    <loc>https://altit-ia.co.il/</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://altit-ia.co.il/"/>
-    <xhtml:link rel="alternate" hreflang="he" href="https://altit-ia.co.il/he/"/>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://altit-ia.co.il/he/</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://altit-ia.co.il/"/>
-    <xhtml:link rel="alternate" hreflang="he" href="https://altit-ia.co.il/he/"/>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url><loc>https://altit-ia.co.il/comptable/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://altit-ia.co.il/agence-immobiliere/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://altit-ia.co.il/avocat/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://altit-ia.co.il/cabinet-medical/</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://altit-ia.co.il/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://altit-ia.co.il/"/><xhtml:link rel="alternate" hreflang="he" href="https://altit-ia.co.il/he/"/><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://altit-ia.co.il/he/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://altit-ia.co.il/"/><xhtml:link rel="alternate" hreflang="he" href="https://altit-ia.co.il/he/"/><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://altit-ia.co.il/comptable/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://altit-ia.co.il/comptable/"/><xhtml:link rel="alternate" hreflang="he" href="https://altit-ia.co.il/he/comptable/"/><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://altit-ia.co.il/he/comptable/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://altit-ia.co.il/comptable/"/><xhtml:link rel="alternate" hreflang="he" href="https://altit-ia.co.il/he/comptable/"/><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://altit-ia.co.il/agence-immobiliere/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://altit-ia.co.il/agence-immobiliere/"/><xhtml:link rel="alternate" hreflang="he" href="https://altit-ia.co.il/he/agence-immobiliere/"/><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://altit-ia.co.il/he/agence-immobiliere/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://altit-ia.co.il/agence-immobiliere/"/><xhtml:link rel="alternate" hreflang="he" href="https://altit-ia.co.il/he/agence-immobiliere/"/><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://altit-ia.co.il/avocat/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://altit-ia.co.il/avocat/"/><xhtml:link rel="alternate" hreflang="he" href="https://altit-ia.co.il/he/avocat/"/><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://altit-ia.co.il/he/avocat/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://altit-ia.co.il/avocat/"/><xhtml:link rel="alternate" hreflang="he" href="https://altit-ia.co.il/he/avocat/"/><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://altit-ia.co.il/assurance/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://altit-ia.co.il/assurance/"/><xhtml:link rel="alternate" hreflang="he" href="https://altit-ia.co.il/he/assurance/"/><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://altit-ia.co.il/he/assurance/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://altit-ia.co.il/assurance/"/><xhtml:link rel="alternate" hreflang="he" href="https://altit-ia.co.il/he/assurance/"/><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://altit-ia.co.il/agence-de-voyage/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://altit-ia.co.il/agence-de-voyage/"/><xhtml:link rel="alternate" hreflang="he" href="https://altit-ia.co.il/he/agence-de-voyage/"/><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://altit-ia.co.il/he/agence-de-voyage/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://altit-ia.co.il/agence-de-voyage/"/><xhtml:link rel="alternate" hreflang="he" href="https://altit-ia.co.il/he/agence-de-voyage/"/><lastmod>2027-01-01</lastmod></url>
 </urlset>
